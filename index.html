@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano Google + Meta · Gabriel Buré Advocacia — Pongui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400;500;600&family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0908;
+    --bg-2: #13110f;
+    --bg-card: #1a1714;
+    --bg-elevate: #211d18;
+    --ink: #f5f1ea;
+    --ink-soft: #a8a096;
+    --ink-dim: #6b6459;
+    --orange: #ff8a3d;
+    --orange-deep: #e56a1f;
+    --orange-soft: rgba(255,138,61,0.12);
+    --orange-glow: rgba(255,138,61,0.25);
+    --green: #86c94a;
+    --green-deep: #5ea82a;
+    --green-soft: rgba(134,201,74,0.12);
+    --red-warn: #d94f3f;
+    --rule: rgba(245,241,234,0.08);
+    --rule-strong: rgba(245,241,234,0.16);
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 100;
+    mix-blend-mode: overlay;
+  }
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .container-narrow {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  @media (max-width: 768px) {
+    .container, .container-narrow { padding: 0 24px; }
+  }
+
+  /* =========== NAVIGATION =========== */
+  .topnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 18px 0;
+    background: rgba(10,9,8,0.72);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .topnav-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .brand {
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--orange);
+    border-radius: 50%;
+    box-shadow: 0 0 14px var(--orange-glow);
+  }
+
+  .nav-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  @media (max-width: 640px) {
+    .nav-tag { display: none; }
+    .topnav-inner { padding: 0 24px; }
+  }
+
+  /* =========== HERO =========== */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 0 80px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -15%;
+    right: -10%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, var(--orange-soft) 0%, transparent 65%);
+    filter: blur(20px);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(134,201,74,0.08) 0%, transparent 70%);
+    filter: blur(30px);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.1s forwards;
+  }
+
+  .hero-kicker::before {
+    content: '';
+    width: 48px;
+    height: 1px;
+    background: var(--orange);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(44px, 7vw, 94px);
+    line-height: 1.02;
+    letter-spacing: -0.038em;
+    margin-bottom: 36px;
+    max-width: 1100px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.22s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--orange);
+  }
+
+  .hero-sub {
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: clamp(17px, 1.5vw, 21px);
+    color: var(--ink-soft);
+    max-width: 680px;
+    line-height: 1.55;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.38s forwards;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--rule);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.54s forwards;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hero-meta-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  .hero-meta-value {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .hero-image-wrap {
+    margin-top: 80px;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+
+  .hero-image {
+    width: 100%;
+    border-radius: 2px;
+    display: block;
+    box-shadow: 0 50px 100px rgba(0,0,0,0.7), 0 0 0 1px var(--rule);
+    filter: saturate(1.05) contrast(1.02);
+  }
+
+  .hero-image-caption {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-dim);
+    text-align: center;
+    margin-top: 20px;
+    letter-spacing: 0.01em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-16px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* =========== SECTIONS =========== */
+  section {
+    padding: 120px 0;
+    position: relative;
+  }
+
+  .section-header { margin-bottom: 72px; }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: var(--orange);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-num::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--orange);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(34px, 4.8vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+    max-width: 900px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--orange);
+    font-weight: 400;
+  }
+
+  .section-intro {
+    font-family: var(--sans);
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 680px;
+    margin-top: 28px;
+    line-height: 1.6;
+  }
+
+  /* =========== DIAGNÓSTICO =========== */
+  .diag-section { background: var(--bg-2); }
+
+  .diag-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .diag-cell {
+    background: var(--bg-2);
+    padding: 44px 40px;
+    position: relative;
+    transition: background 0.35s ease;
+  }
+
+  .diag-cell:hover { background: var(--bg-card); }
+
+  .diag-cell-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 38px;
+    font-weight: 300;
+    color: var(--orange);
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+
+  .diag-cell-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 17px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-bottom: 22px;
+    border-left: 2px solid var(--orange);
+    padding-left: 18px;
+  }
+
+  .diag-cell-text {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 768px) {
+    .diag-grid { grid-template-columns: 1fr; }
+    .diag-cell { padding: 36px 28px; }
+  }
+
+  /* =========== TERRITÓRIO =========== */
+  .territory-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .territory-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  .territory-map {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .territory-map-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 32px;
+  }
+
+  .territory-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .territory-table th,
+  .territory-table td {
+    text-align: left;
+    padding: 14px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .territory-table th {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    font-weight: 500;
+    padding-bottom: 16px;
+  }
+
+  .territory-table td:first-child {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .territory-table .comp-zero {
+    color: var(--green);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .territory-table .comp-low {
+    color: var(--orange);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .territory-summary {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule-strong);
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .territory-summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .territory-summary-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  .territory-summary-value {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .territory-summary-value em {
+    color: var(--green);
+    font-style: normal;
+  }
+
+  .territory-insights {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .insight-card {
+    border-left: 2px solid var(--orange);
+    padding: 6px 0 6px 24px;
+  }
+
+  .insight-card h4 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: -0.015em;
+  }
+
+  .insight-card p {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* =========== ESTRATÉGIA DE NICHO =========== */
+  .niche-section { background: var(--bg-2); }
+
+  .niche-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  @media (max-width: 860px) {
+    .niche-cards { grid-template-columns: 1fr; }
+  }
+
+  .niche-card {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    padding: 40px 36px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .niche-card.primary {
+    border-color: var(--orange);
+    background: linear-gradient(180deg, var(--bg) 0%, rgba(255,138,61,0.03) 100%);
+  }
+
+  .niche-card.primary::before {
+    content: 'COMEÇAR AQUI';
+    position: absolute;
+    top: -11px;
+    left: 32px;
+    background: var(--orange);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    padding: 4px 12px;
+  }
+
+  .niche-card-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .niche-card-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .niche-card-who {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  .niche-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+  }
+
+  .niche-metric-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 4px;
+  }
+
+  .niche-metric { display: flex; flex-direction: column; }
+  .niche-metric-label { display: block; }
+  .niche-metric-value {
+    display: block;
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .niche-why {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* =========== CALCULADORA =========== */
+  .calc-section { padding: 140px 0; }
+
+  .calc-wrap {
+    background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-2) 100%);
+    border: 1px solid var(--rule-strong);
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .calc-wrap::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--orange-soft) 0%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .calc-header {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 48px;
+  }
+
+  .calc-header h3 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(28px, 3.5vw, 42px);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .calc-header h3 em {
+    font-style: italic;
+    color: var(--orange);
+    font-weight: 400;
+  }
+
+  .calc-header p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .calc-body {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .calc-body { grid-template-columns: 1fr; gap: 48px; }
+    .calc-wrap { padding: 40px 28px; }
+  }
+
+  .calc-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .calc-control {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .calc-control-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .calc-control-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .calc-control-value {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--orange);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    background: var(--rule-strong);
+    outline: none;
+    border-radius: 2px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--orange);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid var(--bg-card);
+    box-shadow: 0 0 0 1px var(--orange), 0 0 14px var(--orange-glow);
+    transition: transform 0.2s ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--orange);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid var(--bg-card);
+  }
+
+  .calc-control-range {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-dim);
+    letter-spacing: 0.12em;
+  }
+
+  .calc-result {
+    background: var(--bg);
+    border: 1px solid var(--rule-strong);
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .calc-result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .calc-result-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .calc-result-row.highlight {
+    border-bottom: none;
+    padding: 24px 24px;
+    margin: 8px -24px -8px;
+    background: var(--green-soft);
+    border: 1px solid rgba(134,201,74,0.25);
+  }
+
+  .calc-result-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  .calc-result-value {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .calc-result-row.highlight .calc-result-label { color: var(--green); }
+  .calc-result-row.highlight .calc-result-value {
+    color: var(--green);
+    font-size: 32px;
+    font-weight: 600;
+  }
+
+  .calc-footnote {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--ink-dim);
+    line-height: 1.5;
+    font-style: italic;
+    margin-top: 12px;
+  }
+
+  /* =========== INVESTIMENTO / PRICING =========== */
+  .pricing-section {
+    background: var(--bg-2);
+    padding: 140px 0;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .pricing-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  .price-card {
+    background: var(--bg);
+    border: 1px solid var(--rule-strong);
+    padding: 48px 44px;
+    position: relative;
+  }
+
+  .price-card-kicker {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+  }
+
+  .price-card-title {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin-bottom: 36px;
+    line-height: 1.1;
+  }
+
+  .price-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+    gap: 16px;
+  }
+
+  .price-line:last-of-type { border-bottom: none; }
+
+  .price-line-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .price-line-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .price-line-desc {
+    font-size: 13px;
+    color: var(--ink-dim);
+    font-style: italic;
+  }
+
+  .price-line-value {
+    font-family: var(--serif);
+    font-size: 24px;
+    color: var(--orange);
+    font-weight: 400;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+
+  .price-line-value-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-dim);
+    display: block;
+    text-align: right;
+    margin-top: 2px;
+    letter-spacing: 0.08em;
+  }
+
+  .price-total {
+    margin-top: 32px;
+    padding: 28px 28px;
+    background: linear-gradient(135deg, var(--orange-soft) 0%, transparent 100%);
+    border: 1px solid var(--orange);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .price-total-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+  }
+
+  .price-total-value {
+    font-family: var(--serif);
+    font-size: 36px;
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .payment-conditions {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .payment-condition {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    padding: 28px 28px;
+    position: relative;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .payment-condition-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--orange-soft);
+    border: 1px solid var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--orange);
+  }
+
+  .payment-condition-body {
+    flex: 1;
+  }
+
+  .payment-condition h4 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .payment-condition p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .payment-condition strong {
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  /* =========== ESCOPO — O QUE INCLUI =========== */
+  .scope-section { padding: 140px 0; }
+
+  .scope-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  @media (max-width: 768px) {
+    .scope-grid { grid-template-columns: 1fr; }
+  }
+
+  .scope-col {
+    background: var(--bg);
+    padding: 44px 40px;
+  }
+
+  .scope-col-header {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 8px;
+  }
+
+  .scope-col h3 {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 32px;
+    letter-spacing: -0.02em;
+  }
+
+  .scope-col.included h3 { color: var(--green); }
+  .scope-col.excluded h3 { color: var(--ink-dim); }
+
+  .scope-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .scope-list li {
+    position: relative;
+    padding-left: 32px;
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .scope-list li::before {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .scope-col.included .scope-list li::before {
+    content: '✓';
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid rgba(134,201,74,0.35);
+  }
+
+  .scope-col.excluded .scope-list li {
+    color: var(--ink-dim);
+  }
+
+  .scope-col.excluded .scope-list li::before {
+    content: '—';
+    color: var(--ink-dim);
+    border: 1px solid var(--rule-strong);
+  }
+
+  .scope-note {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--rule-strong);
+    font-size: 13px;
+    color: var(--ink-dim);
+    font-style: italic;
+    line-height: 1.55;
+  }
+
+  /* =========== FUTURO / NEXT STEP =========== */
+  .future-section {
+    background: var(--bg-2);
+    padding: 140px 0;
+  }
+
+  .future-narrative {
+    max-width: 820px;
+  }
+
+  .future-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.35;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    padding: 48px 0 48px 32px;
+    border-left: 2px solid var(--orange);
+    margin-bottom: 48px;
+  }
+
+  .future-quote em {
+    color: var(--orange);
+    font-style: italic;
+  }
+
+  .future-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  @media (max-width: 820px) {
+    .future-steps { grid-template-columns: 1fr; }
+  }
+
+  .future-step {
+    padding: 32px 28px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .future-step-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 54px;
+    font-weight: 300;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .future-step h4 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .future-step p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .future-step-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* =========== CTA FINAL =========== */
+  .cta-section {
+    padding: 160px 0 140px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(circle, var(--orange-soft) 0%, transparent 60%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .cta-inner { position: relative; z-index: 2; }
+
+  .cta-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 28px;
+  }
+
+  .cta-kicker::before, .cta-kicker::after {
+    content: '';
+    width: 36px;
+    height: 1px;
+    background: var(--orange);
+  }
+
+  .cta-title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin-bottom: 32px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-title em {
+    font-style: italic;
+    color: var(--orange);
+    font-weight: 400;
+  }
+
+  .cta-sub {
+    font-family: var(--sans);
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 560px;
+    margin: 0 auto 56px;
+    line-height: 1.6;
+  }
+
+  .cta-signature {
+    margin-top: 72px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-signature-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink);
+    font-weight: 400;
+    margin-bottom: 4px;
+  }
+
+  .cta-signature-role {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  /* =========== FOOTER =========== */
+  .footer {
+    padding: 48px 0;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .footer-text {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  .footer-text span { color: var(--orange); }
+
+  /* =========== SCROLL REVEAL =========== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* =========== MOBILE =========== */
+  @media (max-width: 640px) {
+    .hero { padding: 110px 0 60px; }
+    section { padding: 80px 0; }
+    .section-header { margin-bottom: 48px; }
+
+    /* quebras de linha manuais só fazem sentido no desktop */
+    .hero h1 br, .section-title br, .cta-title br, .future-quote br { display: none; }
+    .hero h1 { font-size: clamp(38px, 11.5vw, 48px); }
+    .cta-title { font-size: clamp(34px, 10.5vw, 44px); }
+    .section-intro { font-size: 16px; }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 20px;
+      padding-top: 32px;
+    }
+    .hero-meta-value { font-size: 17px; }
+
+    .territory-map { padding: 28px 18px; overflow-x: auto; }
+    .territory-table th,
+    .territory-table td { padding: 12px 6px; font-size: 13px; }
+    .territory-table th { font-size: 9px; letter-spacing: 0.08em; }
+    .territory-table td:first-child { font-size: 15px; }
+    .territory-table td:first-child span {
+      display: block;
+      margin-left: 0 !important;
+      margin-top: 3px;
+    }
+    .territory-table .comp-zero,
+    .territory-table .comp-low { font-size: 10px; letter-spacing: 0.06em; }
+
+    .niche-card { padding: 32px 24px; }
+    .niche-card-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .niche-card-title { font-size: 23px; }
+
+    .calc-wrap { padding: 36px 22px; }
+    .calc-control-value { font-size: 22px; }
+    .calc-result { padding: 26px 18px; }
+    .calc-result-value { font-size: 19px; }
+    .calc-result-row.highlight { padding: 18px; margin: 8px -18px -8px; }
+    .calc-result-row.highlight .calc-result-value { font-size: 26px; }
+
+    .price-card { padding: 36px 24px; }
+    .price-card-title { font-size: 30px; }
+    .price-line-value { font-size: 20px; }
+    .price-total { padding: 22px 20px; }
+    .price-total-value { font-size: 28px; }
+    .payment-condition { padding: 24px 20px; gap: 16px; }
+
+    .scope-col { padding: 36px 24px; }
+    .future-quote { padding: 36px 0 36px 20px; }
+    .diag-cell-num { font-size: 32px; }
+  }
+  .accept-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    margin-top: 44px; padding: 20px 42px;
+    background: var(--orange); color: var(--bg);
+    font-family: var(--sans); font-weight: 700; font-size: 17px;
+    letter-spacing: 0.01em; text-decoration: none; border-radius: 3px;
+    box-shadow: 0 20px 50px var(--orange-glow);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .accept-btn:hover { transform: translateY(-3px); box-shadow: 0 28px 62px var(--orange-glow); }
+  .accept-btn .arrow { font-size: 20px; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="brand-dot"></span>pongui</div>
+    <div class="nav-tag">Proposta · Plano Google + Meta · Julho 2026</div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-kicker">Proposta exclusiva · Advocacia Gabriel Buré · Cascavel/PR</div>
+    <h1>O fim da <em>dependência</em> <br>de indicação <br>em Cascavel.</h1>
+    <p class="hero-sub">Um plano de tráfego Google + Meta pra transformar o escritório que seu pai começou há 30 anos — e que você reabriu — numa fonte previsível de clientes. Sem depender da sorte da indicação, com o Oeste do Paraná inteiro ao alcance.</p>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Para</span>
+        <span class="hero-meta-value">Dr. Gabriel Buré</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Escritório</span>
+        <span class="hero-meta-value">Tradição de 30 anos, nova gestão</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Região</span>
+        <span class="hero-meta-value">Cascavel · Oeste do PR</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Nicho de entrada</span>
+        <span class="hero-meta-value">Previdenciário</span>
+      </div>
+    </div>
+
+    
+  </div>
+</section>
+
+<section class="diag-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">01 · Diagnóstico</div>
+      <h2 class="section-title">O que <em>você</em> me disse <br>na nossa conversa.</h2>
+      <p class="section-intro">
+Antes de falar em estratégia, quero te devolver o que ouvi. Uma proposta só funciona quando parte da sua realidade — e a sua ficou muito clara em poucos áudios.
+      </p>
+    </div>
+
+    <div class="diag-grid reveal">
+        <div class="diag-cell">
+          <div class="diag-cell-num">01</div>
+          <div class="diag-cell-quote">"Aqui na nossa cidade depende muito de indicação."</div>
+          <div class="diag-cell-text">A indicação é ótima — mas quando ela é a <strong>única</strong> fonte, o escritório fica refém da sorte do mês. É exatamente esse teto que a gente vem tirar.</div>
+        </div>
+        <div class="diag-cell">
+          <div class="diag-cell-num">02</div>
+          <div class="diag-cell-quote">"Tem mês que fatura 10, tem mês que fatura 6, tem mês que fatura 20."</div>
+          <div class="diag-cell-text">Essa oscilação não é problema de competência — é falta de uma fonte constante de novos casos. Você me disse com todas as letras o que quer no lugar: <strong>constância</strong>.</div>
+        </div>
+        <div class="diag-cell">
+          <div class="diag-cell-num">03</div>
+          <div class="diag-cell-quote">"Quem coloca mais a mão na massa sou eu."</div>
+          <div class="diag-cell-text">Você toca a operação e decide rápido; seu pai entra com a bagagem de mais de 30 anos. É um escritório ágil, com reputação construída — a base perfeita pra escalar aquisição.</div>
+        </div>
+        <div class="diag-cell">
+          <div class="diag-cell-num">04</div>
+          <div class="diag-cell-quote">"Estou pensando em fazer algo diferente pra atrair mais clientes."</div>
+          <div class="diag-cell-text">Esse "algo diferente" é uma operação de tráfego calibrada. Você nunca anunciou — então começamos leve, com verba start e o mês 1 de calibragem. A indicação continua; ela só deixa de ser o teto e vira bônus.</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">02 · Território</div>
+      <h2 class="section-title">Cascavel e o Oeste do PR: <br>um mercado <em>aberto</em>.</h2>
+      <p class="section-intro">
+Cascavel é a Capital do Oeste do Paraná — 348 mil habitantes, 5ª maior do estado, PIB per capita de R$ 55 mil e um DNA fortemente empreendedor. E, diferente das capitais, pouquíssimos escritórios disputam o digital por aqui. O terreno está aberto.
+      </p>
+    </div>
+
+    <div class="territory-grid">
+      <div class="territory-map reveal">
+        <div class="territory-map-title">Análise territorial · Oeste do Paraná</div>
+        <table class="territory-table">
+          <thead>
+            <tr>
+              <th>Cidade</th>
+              <th>População</th>
+              <th>Concorrência</th>
+            </tr>
+          </thead>
+          <tbody>
+                        <tr><td>Cascavel</td><td>348.051</td><td><span class="comp-low">MÉDIA-BAIXA</span></td></tr>
+            <tr><td>Foz do Iguaçu</td><td>256.088</td><td><span class="comp-low">BAIXA</span></td></tr>
+            <tr><td>Toledo</td><td>142.610</td><td><span class="comp-low">BAIXA</span></td></tr>
+            <tr><td>Cafelândia</td><td>16.826</td><td><span class="comp-zero">QUASE ZERO</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="territory-summary">
+          <div class="territory-summary-item">
+            <span class="territory-summary-label">Praças-âncora mapeadas</span>
+            <span class="territory-summary-value">4 cidades</span>
+          </div>
+          <div class="territory-summary-item">
+            <span class="territory-summary-label">Alcance potencial</span>
+            <span class="territory-summary-value">+760 mil <em>hab.</em></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="territory-insights">
+                <div class="insight-card reveal">
+          <h4>Concorrência digital baixa</h4>
+          <p>No interior, a maioria dos escritórios ainda vive só de indicação — como você até aqui. Isso significa CPL mais barato e a chance real de <strong>quem chega primeiro dominar</strong> a busca por advogado na região.</p>
+        </div>
+        <div class="insight-card reveal">
+          <h4>Demanda constante</h4>
+          <p>Uma região de forte base rural, industrial e de comércio gera fluxo permanente de casos previdenciários e trabalhistas. Não é sazonal — é demanda que se repete todo mês.</p>
+        </div>
+        <div class="insight-card reveal">
+          <h4>A operação já existe — falta a plataforma</h4>
+          <p>2 anos e meio de operação, carteira de clientes fixos e reputação local. Você não está começando do zero: só falta abrir a torneira de leads em cima do que já funciona.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="niche-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">03 · Estratégia</div>
+      <h2 class="section-title">Por onde a gente <em>começa</em>.</h2>
+      <p class="section-intro">
+A lógica é simples: liderar a captação com o nicho de ticket mais alto, que aguenta aquisição fria e ainda destrava a atuação fora do estado — o <strong>previdenciário</strong>. O trabalhista entra como segundo motor local, e a família a gente captura via remarketing, sem gastar verba fria com ela.
+      </p>
+    </div>
+
+    <div class="niche-cards">
+            <div class="niche-card primary reveal">
+        <div class="niche-card-header">
+          <div class="niche-card-title">Previdenciário</div>
+          <div class="niche-card-who">Aposentadorias, revisões, BPC/LOAS e auxílios</div>
+        </div>
+        <div class="niche-metrics">
+          <div class="niche-metric"><span class="niche-metric-label">Ticket médio</span><span class="niche-metric-value">R$ 3–5 mil</span></div>
+          <div class="niche-metric"><span class="niche-metric-label">Intenção de busca</span><span class="niche-metric-value">Alta</span></div>
+          <div class="niche-metric"><span class="niche-metric-label">Alcance</span><span class="niche-metric-value">Regional + nacional</span></div>
+          <div class="niche-metric"><span class="niche-metric-label">Verba start</span><span class="niche-metric-value">R$ 1.500/mês</span></div>
+        </div>
+        <div class="niche-why">Ticket judicial que sustenta anúncio frio e a melhor porta de entrada. É também o nicho que você mesmo apontou pra atuar fora do estado — fechando por ligação e vídeo chamada. Dominamos Cascavel primeiro e, com a conta calibrada, testamos o alcance nacional.</div>
+      </div>
+      <div class="niche-card reveal">
+        <div class="niche-card-header">
+          <div class="niche-card-title">Trabalhista</div>
+          <div class="niche-card-who">Rescisões, verbas, horas extras e vínculo</div>
+        </div>
+        <div class="niche-metrics">
+          <div class="niche-metric"><span class="niche-metric-label">Demanda local</span><span class="niche-metric-value">Constante</span></div>
+          <div class="niche-metric"><span class="niche-metric-label">Base</span><span class="niche-metric-value">Indústria + comércio</span></div>
+          <div class="niche-metric"><span class="niche-metric-label">Alcance</span><span class="niche-metric-value">Cascavel + região</span></div>
+          <div class="niche-metric"><span class="niche-metric-label">Papel</span><span class="niche-metric-value">2º motor</span></div>
+        </div>
+        <div class="niche-why">Segundo motor de captação, forte na sua praça pela base industrial e de comércio do Oeste. Roda em paralelo ao previdenciário, ampliando o volume de casos sem depender de um único nicho.</div>
+      </div>
+      <div class="niche-card reveal">
+        <div class="niche-card-header">
+          <div class="niche-card-title">Família</div>
+          <div class="niche-card-who">Divórcio, guarda, pensão e inventário</div>
+        </div>
+        <div class="niche-metrics">
+          <div class="niche-metric"><span class="niche-metric-label">Ticket</span><span class="niche-metric-value">Menor</span></div>
+          <div class="niche-metric"><span class="niche-metric-label">Captação</span><span class="niche-metric-value">Via remarketing</span></div>
+          <div class="niche-metric"><span class="niche-metric-label">Verba fria</span><span class="niche-metric-value">Não consome</span></div>
+          <div class="niche-metric"><span class="niche-metric-label">Papel</span><span class="niche-metric-value">Complementa</span></div>
+        </div>
+        <div class="niche-why">Ticket menor não sustenta anúncio frio — então a família entra pelo remarketing e pelo público que já teve contato com o escritório. Ela <strong>complementa</strong> a operação, sem disputar a verba de captação dos nichos principais.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="calc-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">04 · Projeção</div>
+      <h2 class="section-title">Quanto isso pode gerar <br>de <em>retorno real</em>.</h2>
+      <p class="section-intro">
+        Projeção baseada em dados reais de escritórios similares no nosso
+        portfólio. Mexa nos sliders abaixo para ver como os números se comportam.
+      </p>
+    </div>
+
+    <div class="calc-wrap reveal">
+      <div class="calc-header">
+        <h3>Simule o <em>retorno</em> da parceria.</h3>
+        <p>
+          <strong style="color: var(--ink);">Arraste os controles abaixo</strong>
+          — verba de tráfego, taxa de conversão e ticket — e veja o faturamento
+          mensal se mover em tempo real.
+        </p>
+        <div style="margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; padding: 11px 18px; border: 1px solid var(--orange); border-radius: 2px; background: var(--orange-soft); font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); font-weight: 600;">
+          <span aria-hidden="true" style="font-size: 14px; letter-spacing: 0;">&#9668;&#9679;&#9658;</span>
+          <span>Arraste os controles pra simular</span>
+        </div>
+      </div>
+
+      <div class="calc-body">
+        <div class="calc-controls">
+          <div class="calc-control">
+            <div class="calc-control-head">
+              <span class="calc-control-label">Verba de tráfego / mês</span>
+              <span class="calc-control-value" id="val-verba">R$ 1.500</span>
+            </div>
+            <input type="range" id="verba" min="1500" max="5000" step="100" value="1500">
+            <div class="calc-control-range">
+              <span>R$ 1.500 (VERBA START)</span>
+              <span>R$ 5.000</span>
+            </div>
+          </div>
+
+          <div class="calc-control">
+            <div class="calc-control-head">
+              <span class="calc-control-label">Taxa de conversão (lead → contrato)</span>
+              <span class="calc-control-value" id="val-conv">10%</span>
+            </div>
+            <input type="range" id="conv" min="5" max="15" step="1" value="10">
+            <div class="calc-control-range">
+              <span>5% (conservador)</span>
+              <span>15% (excelente)</span>
+            </div>
+          </div>
+
+          <div class="calc-control">
+            <div class="calc-control-head">
+              <span class="calc-control-label">Ticket médio por contrato</span>
+              <span class="calc-control-value" id="val-ticket">R$ 4.000</span>
+            </div>
+            <input type="range" id="ticket" min="3000" max="8000" step="500" value="4000">
+            <div class="calc-control-range">
+              <span>R$ 3.000</span>
+              <span>R$ 8.000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div class="calc-result-row">
+            <span class="calc-result-label">Leads estimados / mês</span>
+            <span class="calc-result-value" id="out-leads">39</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Contratos fechados / mês</span>
+            <span class="calc-result-value" id="out-contratos">4</span>
+          </div>
+          <div class="calc-result-row highlight">
+            <span class="calc-result-label">Faturamento projetado / mês</span>
+            <span class="calc-result-value" id="out-fat">R$ 16.000</span>
+          </div>
+          <div class="calc-footnote">
+            Mês 1 é calibragem (coleta de dados, ajuste fino da campanha).
+            Os fechamentos começam a partir do mês 2. Valores médios baseados
+            em nossa experiência — sujeitos a variação natural de mercado.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">05 · Investimento</div>
+      <h2 class="section-title">Seu <em>investimento</em>, <br>com condições que respeitam <br>o momento financeiro.</h2>
+      <p class="section-intro">
+        Método completo da Pongui, com três condições de pagamento desenhadas
+        pra vocês começarem sem pesar no caixa do mês — e uma condição especial
+        de fechamento no fim desta página.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-card-kicker">Plano Google + Meta Ads · Pongui</div>
+        <div class="price-card-title">Composição <br>do investimento.</div>
+
+        <div class="price-line">
+          <div class="price-line-label">
+            <span class="price-line-name">Setup inicial</span>
+            <span class="price-line-desc">Landing page, estruturação, pixel e campanhas</span>
+          </div>
+          <div>
+            <div class="price-line-value">R$ 1.000</div>
+            <div class="price-line-value-sub">EM ATÉ 10× DE R$ 100 NO CARTÃO</div>
+          </div>
+        </div>
+
+        <div class="price-line">
+          <div class="price-line-label">
+            <span class="price-line-name">Honorário Pongui</span>
+            <span class="price-line-desc">Gestão mensal da campanha</span>
+          </div>
+          <div>
+            <div class="price-line-value">R$ 2.500<span style="color: var(--ink-dim); font-size: 15px;">/mês</span></div>
+            <div class="price-line-value-sub">1ª COBRANÇA 15 DIAS APÓS O SETUP</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="payment-conditions">
+        <div class="payment-condition reveal">
+          <div class="payment-condition-icon">1</div>
+          <div class="payment-condition-body">
+            <h4>Setup em até 10× no cartão</h4>
+            <p>
+              Os R$ 1.000 do setup podem ser pagos <strong>em até 10× no cartão de crédito</strong>
+              — algo próximo de R$ 100 por mês. Todo o trabalho de estruturação diluído, sem pesar no caixa.
+            </p>
+          </div>
+        </div>
+
+        <div class="payment-condition reveal">
+          <div class="payment-condition-icon">2</div>
+          <div class="payment-condition-body">
+            <h4>Verba de tráfego controlada por vocês</h4>
+            <p>
+              Os R$ 1.500 de tráfego são pagos <strong>direto ao Google e à Meta</strong>, pelo
+              cartão de vocês. Nenhum centavo passa pela Pongui — controle total e transparência
+              de cada real investido.
+            </p>
+          </div>
+        </div>
+
+        <div class="payment-condition reveal">
+          <div class="payment-condition-icon">3</div>
+          <div class="payment-condition-body">
+            <h4>Honorário só começa 15 dias após o setup</h4>
+            <p>
+              A mensalidade de gestão só é cobrada <strong>15 dias depois do início do setup</strong>,
+              quando a estruturação já está andando e as campanhas entrando no ar. Vocês pagam a
+              gestão quando o projeto já está rodando — não antes.
+            </p>
+          </div>
+        </div>
+
+        <div class="payment-condition reveal">
+          <div class="payment-condition-icon">4</div>
+          <div class="payment-condition-body">
+            <h4>Sem fidelidade de longo prazo</h4>
+            <p>
+              A parceria se sustenta por resultado, não por multa. Vocês seguem porque a operação
+              está entregando — <strong>não porque estão presos a um contrato longo</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scope-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">06 · Escopo</div>
+      <h2 class="section-title">O que <em>está</em> <br>(e o que <em>não está</em>) <br>neste plano.</h2>
+      <p class="section-intro">
+        Total transparência: exatamente o que entra na parceria — e o que
+        fica pra fases seguintes, conforme o escritório cresce.
+      </p>
+    </div>
+
+    <div class="scope-grid reveal">
+      <div class="scope-col included">
+        <div class="scope-col-header">O que está incluído</div>
+        <h3>Plano Google + Meta Ads · Pongui</h3>
+        <ul class="scope-list">
+          <li>Gestão completa de Google + Meta Ads, <strong>sem limite de campanhas nem de produtos jurídicos</strong></li>
+          <li>Landing page exclusiva para o nicho de entrada (previdenciário)</li>
+          <li>Vórtex Jurídico: Pixel + API de Conversões (trackeamento avançado)</li>
+          <li>Criativos de imagem para as campanhas ativas dos produtos escolhidos, conforme a demanda do gestor de tráfego responsável pela conta (até 10 criativos/mês)</li>
+          <li>Edição enxuta de vídeos: vocês enviam o material cru e a gente finaliza com legenda, música e cortes conforme o necessário</li>
+          <li>Curadoria completa de criativos-referência (vários exemplos pra inspiração) + estudo aprofundado dos concorrentes</li>
+          <li>Otimização contínua das campanhas</li>
+          <li>Conformidade com a OAB (Provimento 205/2021)</li>
+          <li>Relatório semanal de desempenho</li>
+          <li>Uma reunião estratégica mensal</li>
+          <li>Suporte direto via WhatsApp com a equipe</li>
+          <li>Duas reuniões iniciais de onboarding</li>
+          <li>Planilha CRM personalizada + grupo dedicado de WhatsApp</li>
+        </ul>
+        <div class="scope-note">
+          Mesma metodologia e nível técnico entregues a todos os clientes da Pongui.
+        </div>
+      </div>
+
+      <div class="scope-col excluded">
+        <div class="scope-col-header">O que fica de fora</div>
+        <h3>Fora do escopo hoje (evolução futura)</h3>
+        <ul class="scope-list">
+          <li>IA de atendimento (qualificação automática de leads)</li>
+          <li>IA de peticionamento</li>
+          <li>Plataforma de CRM</li>
+          <li>Assessoria comercial (apoio ao fechamento)</li>
+          <li>Gestão de redes sociais e conteúdo orgânico</li>
+        </ul>
+        <div class="scope-note">
+          Nada disso é porta fechada — são camadas que a Pongui pode somar
+          conforme o escritório cresce (Pongui Inteligência, comercial e mais).
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="future-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">07 · O próximo passo</div>
+      <h2 class="section-title">Onde <em>isso chega</em> <br>nos próximos meses.</h2>
+    </div>
+
+    <div class="future-narrative">
+      <div class="future-quote reveal">
+        "O que a gente vai construir não é um mês de sorte — <br>
+        é uma <em>torneira de clientes</em> que você abre e regula. <br>
+        A indicação deixa de ser o teto e vira o <em>bônus</em>."
+      </div>
+
+      <p style="font-size: 17px; color: var(--ink-soft); line-height: 1.65; max-width: 720px;">
+O plano é desenhado em três tempos. Não prometemos milagre no mês 1 — prometemos um processo. Primeiro a gente calibra a operação com dados reais da sua praça; depois os fechamentos começam a entrar de forma constante; e então consolidamos a previsibilidade que você me pediu — os R$ 15 a 20 mil por mês deixando de ser um bom mês pra virar o mês normal. Com a conta calibrada, a gente ativa o remarketing de família e testa o alcance nacional no previdenciário.
+      </p>
+    </div>
+
+    <div class="future-steps">
+            <div class="future-step reveal">
+        <div class="future-step-num">I</div>
+        <h4>Mês 1 — Calibragem</h4>
+        <p>Estruturação da conta, landing page de previdenciário, Vórtex Jurídico (Pixel + API de Conversões) e as primeiras campanhas no Google e no Meta no ar. Mês de coletar dados e afinar a mira.</p>
+        <div class="future-step-tag">Fundação</div>
+      </div>
+      <div class="future-step reveal">
+        <div class="future-step-num">II</div>
+        <h4>Mês 2 — Primeiros fechamentos</h4>
+        <p>Com a campanha calibrada, os leads de previdenciário e trabalhista começam a entrar de forma constante. CRM rodando, e cada contato chegando organizado pra você fechar.</p>
+        <div class="future-step-tag">Tração</div>
+      </div>
+      <div class="future-step reveal">
+        <div class="future-step-num">III</div>
+        <h4>Mês 3 — Constância &amp; expansão</h4>
+        <p>Consolidamos o patamar previsível que você quer, ativamos o remarketing de família e testamos o alcance nacional no previdenciário — fechando por ligação e vídeo chamada.</p>
+        <div class="future-step-tag">Escala</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container cta-inner">
+    <div class="cta-kicker">Vamos começar?</div>
+    <h2 class="cta-title">Uma parceria feita <br>pro momento <em>certo</em>.</h2>
+    <p class="cta-sub">
+      Basta clicar no botão abaixo pra confirmar o aceite. A partir daí,
+      assinamos o contrato, agendamos as reuniões de onboarding e em até
+      15 dias as campanhas estão no ar.
+    </p>
+
+    <div style="max-width: 620px; margin: 0 auto 44px; padding: 26px 30px; border: 1px solid var(--orange); border-radius: 3px; background: var(--orange-soft); text-align: left;">
+      <div style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); font-weight: 600; margin-bottom: 12px;">Condição de fechamento</div>
+      <p style="font-size: 17px; color: var(--ink); line-height: 1.55; margin: 0;">
+        Fechando <strong>até sexta-feira, 10/07</strong>, o honorário fica em
+        <strong style="color: var(--orange);">R$ 2.000/mês</strong> — em vez de R$ 2.500 —
+        travado por toda a parceria. São <strong>R$ 6.000 de economia</strong> já no primeiro ano.
+      </p>
+    </div>
+
+    <a href="https://wa.me/5561995737171?text=Ol%C3%A1%2C%20Daniel!%20Analisei%20a%20proposta%20do%20Plano%20Google%20%2B%20Meta%20e%20quero%20seguir%20com%20o%20aceite%2C%20garantindo%20a%20condi%C3%A7%C3%A3o%20de%20fechamento%20at%C3%A9%20sexta." target="_blank" rel="noopener" class="accept-btn">
+      <span>Aceitar proposta e falar com a Pongui</span>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </a>
+
+    <div class="cta-signature">
+      <div class="cta-signature-name">Daniel Padilha</div>
+      <div class="cta-signature-role">CEO · Pongui Marketing Jurídico</div>
+    </div>
+
+    <div style="margin-top: 56px; padding: 20px 28px; border: 1px dashed var(--orange); display: inline-flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft);">
+      <span style="color: var(--orange);">●</span>
+      <span>Proposta válida até <strong style="color: var(--orange); font-weight: 600;">sexta-feira, 10 de julho de 2026</strong></span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-text">
+      pongui <span>·</span> marketing jurídico <span>·</span> proposta exclusiva · confidencial
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(r => obs.observe(r));
+
+  // Calculadora
+  const elVerba   = document.getElementById('verba');
+  const elConv    = document.getElementById('conv');
+  const elTicket  = document.getElementById('ticket');
+
+  const outVerba     = document.getElementById('val-verba');
+  const outConv      = document.getElementById('val-conv');
+  const outTicket    = document.getElementById('val-ticket');
+
+  const outLeads     = document.getElementById('out-leads');
+  const outContratos = document.getElementById('out-contratos');
+  const outFat       = document.getElementById('out-fat');
+
+  const fmtBRL = (v) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+
+  // CPL estimado com margem de segurança (lead mais caro, por precaução); cai conforme a verba escala
+  function cplEstimado(verba) {
+    if (verba <= 1500) return 38;
+    if (verba <= 2000) return 34;
+    if (verba <= 3000) return 30;
+    if (verba <= 4000) return 27;
+    return 24;
+  }
+
+  function recalc() {
+    const verba  = parseInt(elVerba.value);
+    const conv   = parseInt(elConv.value) / 100;
+    const ticket = parseInt(elTicket.value);
+
+    const cpl = cplEstimado(verba);
+    const leads = Math.round(verba / cpl);
+    const contratos = Math.round(leads * conv);
+    const fat = contratos * ticket;
+
+    outVerba.textContent  = fmtBRL(verba);
+    outConv.textContent   = (conv * 100) + '%';
+    outTicket.textContent = fmtBRL(ticket);
+
+    outLeads.textContent     = leads;
+    outContratos.textContent = contratos;
+    outFat.textContent       = fmtBRL(fat);
+  }
+
+  elVerba.addEventListener('input', recalc);
+  elConv.addEventListener('input', recalc);
+  elTicket.addEventListener('input', recalc);
+  recalc();
+</script>
+
+</body>
+</html>
